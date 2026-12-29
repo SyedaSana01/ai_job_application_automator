@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Tracker — AI JobApply</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#9B2F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C2410C',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#006399',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7BC2FF',
+        'light-on-secondary-container': '#004F7B',
+        'light-tertiary': '#0051AF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0069DE',
+        'light-on-tertiary-container': '#ECF0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-success': '#15803D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#14532D',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1E1B19',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E0D8D5',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2EE',
+        'light-surface-container': '#F4ECE8',
+        'light-surface-container-high': '#EEE7E3',
+        'light-surface-container-highest': '#E9E1DD',
+        'light-on-surface': '#1E1B19',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#59413A',
+        'light-outline': '#8D7168',
+        'light-outline-variant': '#E1BFB5',
+        'light-inverse-surface': '#33302D',
+        'light-inverse-on-surface': '#F7EFEB',
+        'light-inverse-primary': '#FFB59D',
+        'dark-primary': '#FFB59D',
+        'dark-on-primary': '#5D1800',
+        'dark-primary-container': '#C2410C',
+        'dark-on-primary-container': '#FFECE7',
+        'dark-secondary': '#94CCFF',
+        'dark-on-secondary': '#003352',
+        'dark-secondary-container': '#0168A0',
+        'dark-on-secondary-container': '#C9E3FF',
+        'dark-tertiary': '#ADC6FF',
+        'dark-on-tertiary': '#002E69',
+        'dark-tertiary-container': '#0069DE',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#86EFAC',
+        'dark-on-success': '#052E16',
+        'dark-success-container': '#14532D',
+        'dark-on-success-container': '#DCFCE7',
+        'dark-warning': '#FCD34D',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+        'dark-background': '#161311',
+        'dark-on-background': '#E9E1DD',
+        'dark-surface': '#161311',
+        'dark-surface-dim': '#161311',
+        'dark-surface-bright': '#3C3836',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B19',
+        'dark-surface-container': '#221F1D',
+        'dark-surface-container-high': '#2D2927',
+        'dark-surface-container-highest': '#383432',
+        'dark-on-surface': '#E9E1DD',
+        'dark-surface-variant': '#59413A',
+        'dark-on-surface-variant': '#E1BFB5',
+        'dark-outline': '#A88A81',
+        'dark-outline-variant': '#59413A',
+        'dark-inverse-surface': '#E9E1DD',
+        'dark-inverse-on-surface': '#33302D',
+        'dark-inverse-primary': '#AC3400',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">AI JobApply</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+            </span>
+          </a>
+          <a href="#job-discovery" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">travel_explore</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Job Discovery</span>
+            </span>
+          </a>
+          <a href="#job-preferences" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">tune</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Job Preferences</span>
+            </span>
+          </a>
+          <a href="#job-portals" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">hub</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Job Portals</span>
+            </span>
+          </a>
+          <a href="#application-automation" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">smart_toy</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Application Automation</span>
+            </span>
+          </a>
+          <a href="#resume-manager" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">description</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Resume Manager</span>
+            </span>
+          </a>
+          <a href="#application-tracker" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Application Tracker</span>
+            </span>
+          </a>
+          <a href="#excel-reports" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">table_view</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Excel Reports</span>
+            </span>
+          </a>
+          <a href="#notifications" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">notifications</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Notifications</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" hidden aria-label="0 unread alerts" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">0</span>
+            </span>
+          </a>
+          <a href="#settings" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Scheduler idle" class="inline-block w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline"></span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Scheduler idle</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0 portals</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <div class="w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Your Account</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Preferences not set</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface shrink-0">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-baseline gap-gutter-md">
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Application Tracker</h1>
+            <span class="hidden sm:inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+              0 records synced
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+            <span id="theme-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button id="download-excel-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+            <span class="material-symbols-outlined text-body-lg text-light-secondary dark:text-dark-secondary" aria-hidden="true">download</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Download Excel</span>
+          </button>
+
+          <button id="start-automation-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-md rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Start Auto-Apply</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <!-- Status Pipeline Summary (8 Statuses, Zero State) -->
+        <section aria-label="Application pipeline status counts" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-gutter-sm">
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Applied</span>
+            <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Under Review</span>
+            <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Shortlisted</span>
+            <span class="font-headline text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Interview</span>
+            <span class="font-headline text-headline-md text-light-tertiary dark:text-dark-tertiary tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Offer Received</span>
+            <span class="font-headline text-headline-md text-light-success dark:text-dark-success tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Rejected</span>
+            <span class="font-headline text-headline-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Withdrawn</span>
+            <span class="font-headline text-headline-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Failed</span>
+            <span class="font-headline text-headline-md text-light-error dark:text-dark-error tabular-nums" data-design-text-token="headline-md">0</span>
+          </div>
+        </section>
+
+        <!-- Database-Synced Application Records Table -->
+        <section aria-label="Application records" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Complete application history</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Primary database source of truth synchronized with your continuous Excel workbook</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <input type="text" placeholder="Filter by company or role..." class="w-48 px-gutter-md py-gutter-xs rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <input type="date" aria-label="Filter by date" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <select aria-label="Filter by status" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-light-primary">
+                <option value="all">All statuses</option>
+                <option value="Applied">Applied</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Offer Received">Offer Received</option>
+                <option value="Withdrawn">Withdrawn</option>
+                <option value="Application Failed">Application Failed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">S.No</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Company Name</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Job Role</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Job Portal</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Date &amp; Time</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Location / Mode</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Resume Used</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="8" class="px-gutter-lg py-gutter-xl text-center font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    No applications recorded yet. Confirmed submissions will appear here and append automatically to your Excel tracker.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-surface-container-low dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 0–0 of 0</p>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" disabled class="px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm disabled:opacity-40 disabled:cursor-not-allowed">Previous</button>
+              <button type="button" disabled class="px-gutter-md py-gutter-xs rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-sm disabled:opacity-40 disabled:cursor-not-allowed">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="action-toast" hidden role="status" class="fixed bottom-gutter-lg right-gutter-lg z-30 bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface px-gutter-lg py-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">info</span>
+    <span id="action-toast-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      function applyTheme(mode) {
+        if (mode === 'dark') { root.classList.add('dark'); themeIcon.textContent = 'light_mode'; }
+        else { root.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; }
+      }
+      try { const saved = localStorage.getItem('ai_jobapply_theme'); if (saved) applyTheme(saved); } catch (e) {}
+      themeBtn.addEventListener('click', function () {
+        const next = root.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('ai_jobapply_theme', next); } catch (e) {}
+      });
+
+      const sidebar = document.getElementById('app-sidebar');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+      if (openSidebarBtn) {
+        openSidebarBtn.addEventListener('click', function () {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'z-40', 'w-64', 'flex', 'flex-col', 'justify-between');
+        });
+      }
+      if (closeSidebarBtn) {
+        closeSidebarBtn.addEventListener('click', function () {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'z-40');
+        });
+      }
+
+      const toast = document.getElementById('action-toast');
+      const toastText = document.getElementById('action-toast-text');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 3000);
+      }
+
+      document.getElementById('start-automation-btn').addEventListener('click', function () {
+        showToast('Connect at least one job portal and upload a resume to start Auto-Apply.');
+      });
+      document.getElementById('download-excel-btn').addEventListener('click', function () {
+        showToast('AI_JobApply_Tracker_2026.xlsx is empty (0 rows recorded).');
+      });
+    })();
+  </script>
+
+
+</body></html>
